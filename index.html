@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCTIC ESPORTS</title>
+    <!-- Google Fonts for bold, futuristic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000; /* Dark black background */
+            color: #fff; /* White text for contrast */
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        a {
+            color: #00ffff; /* Neon cyan accent */
+            text-decoration: none;
+        }
+        a:hover {
+            color: #00bfff; /* Icy blue on hover */
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8); /* Semi-transparent for glassmorphism */
+            backdrop-filter: blur(10px); /* Glassmorphism effect */
+            z-index: 1000;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #00ffff;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        nav ul li a {
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Hide on mobile, could add hamburger menu in JS */
+            }
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #000, #001122); /* Dark gradient */
+            position: relative;
+        }
+        #hero .logo {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #00ffff;
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease-in-out; /* Fade in animation */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        #hero .buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        #hero button {
+            background: rgba(0, 255, 255, 0.2); /* Glassmorphism button */
+            backdrop-filter: blur(10px);
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 10px;
+        }
+        #hero button:hover {
+            background: rgba(0, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #00ffff;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1); /* Glassmorphism card */
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Team Section */
+        #team .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .member {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            background: #ccc; /* Placeholder */
+        }
+
+        /* Gallery Section */
+        #gallery .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #ccc; /* Placeholder */
+        }
+
+        /* Apply Now Form */
+        #apply form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 600px;
+        }
+        #apply input, #apply select, #apply textarea {
+            padding: 1rem;
+            border: 1px solid #00ffff;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+        }
+        #apply button {
+            background: #00ffff;
+            color: #000;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        #apply button:hover {
+            background: #00bfff;
+        }
+
+        /* Contact Section */
+        #contact .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+        #contact iframe {
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border-radius: 10px;
+        }
+
+        /* Floating WhatsApp Button */
+        #whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+        #whatsapp-float:hover {
+            background: #128c7e;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            #hero .logo {
+                font-size: 2.5rem;
+            }
+            section {
+                padding: 2rem 1rem;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">ARCTIC ESPORTS</div>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#gallery">Highlights / Gallery</a></li>
+            <li><a href="#apply">Apply Now</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="logo">ARCTIC ESPORTS</div>
+        <div class="buttons">
+            <button onclick="scrollToSection('team')">Join Arctic Esports</button>
+            <button onclick="scrollToSection('gallery')">Watch Highlights</button>
+            <button onclick="scrollToSection('apply')">Apply Now</button>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <h2>Our Team</h2>
+        <div class="card">
+            <p>Founded by Umer Takildar, ARCTIC ESPORTS has been competing for 2.5 years. In collaboration with UA7 Esports.</p>
+        </div>
+        <div class="team-members">
+            <!-- Placeholder team members -->
+            <div class="member">
+                <img src="https://via.placeholder.com/100" alt="IGL">
+                <h3>IGL</h3>
+                <p>In-Game Leader</p>
+            </div>
+            <div class="member">
+                <img src="https://via.placeholder.com/100" alt="Supporter">
+                <h3>Supporter</h3>
+                <p>Support Role</p>
+            </div>
+            <div class="member">
+                <img src="https://via.placeholder.com/100" alt="Fragger">
+                <h3>Fragger</h3>
+                <p>Fragger Role</p>
+            </div>
+            <div class="member">
+                <img src="https://via.placeholder.com/100" alt="Assaulter">
+                <h3>Assaulter</h3>
+                <p>Assaulter Role</p>
+            </div>
+            <div class="member">
+                <img src="https://via.placeholder.com/100" alt="Entry Fragger">
+                <h3>Entry Fragger</h3>
+                <p>Entry Fragger Role</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2>Highlights / Gallery</h2>
+        <div class="gallery-grid">
+            <!-- Placeholder images -->
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200" alt="Highlight 1"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200" alt="Highlight 2"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200" alt="Highlight 3"></div>
+            <div class="gallery-item"><img src="https://via.placeholder.com/300x200" alt="Highlight 4"></div>
+        </div>
+    </section>
+
+    <!-- Apply Now Section -->
+    <section id="apply">
+        <h2>Apply Now</h2>
+        <form id="application-form">
+            <input type="text" name="id" placeholder="ID Number" required>
+            <input type="text" name="ign" placeholder="IGN" required>
+            <textarea name="description" placeholder="Description" rows="4" required></textarea>
+            <select name="role" required>
+                <option value="">Select Your Role</option>
+                <option value="IGL">IGL</option>
+                <option value="Supporter">Supporter</option>
+                <option value="Fragger">Fragger</option>
+                <option value="Assaulter">Assaulter</option>
+                <option value="Entry Fragger">Entry Fragger</option>
+            </select>
+            <input type="text" name="experience" placeholder="Experience" required>
+            <button type="submit">Submit Application</button>
+        </form>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-info">
+            <p>WhatsApp: <a href="https://wa.me/7385009275">7385009275</a></p>
+            <p>Instagram: <a href="https://instagram.com/arcticesports7">@arcticesports7</a></p>
+            <p>YouTube: <a href="https://youtube.com/c/ARCTIC ESPORTS">ARCTIC ESPORTS</a></p>
+            <!-- Placeholder YouTube embed -->
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <div id="whatsapp-float" onclick="window.open('https://wa.me/7385009275', '_blank')">
+        💬
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Smooth scrolling to sections
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form submission handler (basic alert for demo)
+        document.getElementById('application-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Application submitted! We will get back to you soon.');
+            // In a real scenario, send data to server
+        });
+
+        // Add mobile navigation toggle if needed (placeholder)
+        // For simplicity, navigation is hidden on mobile; could add a hamburger menu here
+    </script>
+</body>
+</html>
